@@ -1,0 +1,256 @@
+:root {
+  --bg: #0b0d0f;
+  --bg-elevated: #14171a;
+  --text: #e4e7ea;
+  --text-muted: #9aa4ad;
+  --border: #2a2f34;
+  --accent: #4fd1a5;
+  --accent-text: #06120d;
+  --danger: #e5735a;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+:root[data-theme='light'] {
+  --bg: #f5f6f7;
+  --bg-elevated: #ffffff;
+  --text: #14171a;
+  --text-muted: #565f66;
+  --border: #d8dbde;
+  --accent: #16794f;
+  --accent-text: #f5f6f7;
+  --danger: #b3311a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#app {
+  flex: 1;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+}
+
+.privacy-note {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-left: 3px solid var(--accent);
+  padding-left: 0.75rem;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.btn-secondary {
+  background: transparent;
+}
+
+.btn-text {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+
+.btn-icon {
+  padding: 0.4rem 0.6rem;
+}
+
+.intro-actions,
+.wizard-nav,
+.results-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.wizard-nav {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-bar {
+  height: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.step-count {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  cursor: pointer;
+}
+
+.option.selected {
+  border-color: var(--accent);
+}
+
+.option input {
+  accent-color: var(--accent);
+}
+
+.tier-summary {
+  font-size: 1.05rem;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+.checklist-item {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.6rem;
+  background: var(--bg-elevated);
+}
+
+.checklist-item label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.item-title {
+  font-weight: 700;
+}
+
+.item-title.done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.item-why {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 0.4rem 0 0 1.9rem;
+}
+
+@media (max-width: 480px) {
+  #app {
+    padding: 1rem 1rem 2.5rem;
+  }
+
+  .intro-actions,
+  .results-actions {
+    flex-direction: column;
+  }
+
+  .item-why {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .wizard-nav,
+  .results-actions,
+  #theme-toggle {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .checklist-item {
+    break-inside: avoid;
+    border-color: #999;
+  }
+}
