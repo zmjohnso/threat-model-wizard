@@ -57,8 +57,6 @@ function renderIntro() {
       <p>Answer a short series of questions about your situation. This tool works out a rough personal threat
       tier and a concrete, checkable list of privacy and security measures matched to it, from basic account
       hygiene up through self-hosting your own infrastructure.</p>
-      <p class="privacy-note">Nothing you enter here is sent anywhere. Your answers and checklist are stored only
-      in this browser's local storage.</p>
       <div class="intro-actions">
         <button id="start-btn" class="btn btn-primary">${hasAnswers() ? 'Continue' : 'Start'}</button>
         ${hasAnswers() ? '<button id="results-btn" class="btn btn-secondary">Jump to results</button>' : ''}
@@ -224,7 +222,6 @@ function renderResults() {
     <section class="results">
       <h1>Your Results</h1>
       <p class="tier-summary">Tier(s) reached: <strong>${result.tiers.map((t) => TIER_LABELS[t]).join(', ')}</strong></p>
-      <p class="privacy-note">Nothing here was sent anywhere. This checklist is saved only in this browser's local storage.</p>
       <div class="results-actions">
         <button id="export-btn" class="btn btn-primary">Export report</button>
         <button id="retake-btn" class="btn btn-secondary">Retake / edit answers</button>

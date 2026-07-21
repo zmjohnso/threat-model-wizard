@@ -70,15 +70,12 @@ body {
   border-top: 1px solid var(--border);
 }
 
-h1, h2, h3 {
-  line-height: 1.25;
+.site-footer a {
+  color: var(--accent);
 }
 
-.privacy-note {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  border-left: 3px solid var(--accent);
-  padding-left: 0.75rem;
+h1, h2, h3 {
+  line-height: 1.25;
 }
 
 .btn {
